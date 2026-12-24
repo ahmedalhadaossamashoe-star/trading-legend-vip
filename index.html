@@ -7,18 +7,19 @@
 .c1{left:3%;top:60.5%;width:46%;height:8.5%}.c2{right:3%;top:60.5%;width:46%;height:8.5%}
 .c3{left:3%;top:69.5%;width:46%;height:8.5%}.c4{right:3%;top:69.5%;width:46%;height:8.5%}
 .join{left:5%;right:5%;top:78.5%;height:7.5%;border-radius:50px}
-.nav{bottom:0;width:20%;height:8%}.n1{left:0}.n2{left:20%}.n3{left:40%}.n4{left:60%}.n5{left:80%}
+.nav{bottom:0;width:20%;height:8%}.n2{left:20%}.n3{left:40%}.n4{left:60%}.n5{left:80%}
 .page{position:fixed;inset:0;background:radial-gradient(circle at 50% 0,rgba(245,197,66,.25),transparent 45%),#050300;display:none;overflow-y:auto;padding:22px 16px 40px;z-index:9;text-align:center}
 .page.open{display:block}
 .crown{font-size:44px;color:#f5c542}.page h2{font-family:Georgia,serif;font-size:32px;color:#f5c542;margin:4px 0 2px}
 .sub{color:#f0d48a;margin-bottom:20px}
-.card{background:linear-gradient(180deg,#1a1204,#070707);border:1px solid #c9972b;border-radius:16px;padding:16px;margin:12px 0;text-align:right;box-shadow:0 0 16px rgba(245,197,66,.15)}
-.card b{font-size:18px}.card span{display:block;color:#f0d48a;margin-top:6px;line-height:1.7}
+.card{background:linear-gradient(180deg,#1a1204,#070707);border:1px solid #c9972b;border-radius:16px;padding:16px;margin:12px 0;text-align:right}
+.card b{font-size:18px}.card span{display:block;color:#f0d48a;margin-top:6px;line-height:1.9}
 .up{color:#22c55e!important;font-weight:bold}
-.btn{display:block;width:100%;margin-top:12px;background:linear-gradient(#fff3b0,#f5c542,#a87408);color:#1a1200;border:0;border-radius:40px;padding:13px;font-size:17px;font-weight:bold}
-.back{margin:22px auto 0;background:transparent;color:#f5c542;border:1px solid #c9972b;border-radius:40px;padding:12px 46px;font-size:17px;font-weight:bold}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #c9972b;background:#0a0a0a;color:#fff;font-size:16px;margin-top:10px;text-align:right}
+.btn{display:block;width:100%;margin-top:12px;background:linear-gradient(#fff3b0,#f5c542,#a87408);color:#1a1200;border:0;border-radius:40px;padding:13px;font-size:17px;font-weight:bold;cursor:pointer}
+.back{margin:22px auto 0;background:transparent;color:#f5c542;border:1px solid #c9972b;border-radius:40px;padding:12px 46px;font-size:17px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #c9972b;background:#0a0a0a;color:#fff;font-size:16px;margin-top:10px;text-align:right}
 .price{font-size:30px;color:#f5c542;font-weight:bold}
+#toast{position:fixed;left:16px;right:16px;bottom:26px;background:linear-gradient(#fff3b0,#f5c542);color:#1a1200;font-weight:bold;font-size:17px;text-align:center;padding:15px;border-radius:16px;z-index:99;display:none}
 </style></head><body>
 <div class="wrap">
 <img src="https://i.postimg.cc/d3kt5d8j/bg.jpg">
@@ -35,56 +36,93 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #c9972b;backgr
 </div>
 
 <div class="page" id="alerts"><div class="crown">♛</div><h2>Notifications</h2><div class="sub">الإشعارات</div>
-<div class="card"><b>إشارة جديدة BTC/USDT</b><span>شراء عند 97,250 • الهدف 99,000</span></div>
-<div class="card"><b>إشارة جديدة XAU/USD</b><span>شراء الذهب عند 2,650</span></div>
-<div class="card"><b>تحديث VIP</b><span>تمت إضافة درس جديد في التعليم</span></div>
+<div class="card"><b>إشارة جديدة BTC/USDT</b><span>شراء عند 97,250 • الهدف 99,000</span><button class="btn" onclick="openPage('signals')">عرض الإشارة</button></div>
+<div class="card"><b>إشارة جديدة XAU/USD</b><span>شراء الذهب عند 2,650</span><button class="btn" onclick="openPage('signals')">عرض الإشارة</button></div>
+<div class="card"><b>درس جديد</b><span>تمت إضافة درس استراتيجية الذهب</span><button class="btn" onclick="openPage('edu')">اذهب للتعليم</button></div>
 <button class="back" onclick="closePage()">رجوع</button></div>
 
 <div class="page" id="copy"><div class="crown">♛</div><h2>Copy Trading</h2><div class="sub">نسخ الصفقات</div>
-<div class="card"><b>👑 Ahmed Trader</b><span class="up">+184% هذا الشهر • فوز 87%</span><button class="btn">نسخ صفقاته</button></div>
-<div class="card"><b>👑 Gold King</b><span class="up">+142% هذا الشهر • فوز 82%</span><button class="btn">نسخ صفقاته</button></div>
-<div class="card"><b>👑 Crypto Legend</b><span class="up">+119% هذا الشهر • فوز 79%</span><button class="btn">نسخ صفقاته</button></div>
+<div class="card"><b>👑 Ahmed Trader</b><span class="up">+184% هذا الشهر • فوز 87%</span><button class="btn" onclick="startCopy('Ahmed Trader')">نسخ صفقاته</button></div>
+<div class="card"><b>👑 Gold King</b><span class="up">+142% هذا الشهر • فوز 82%</span><button class="btn" onclick="startCopy('Gold King')">نسخ صفقاته</button></div>
+<div class="card"><b>👑 Crypto Legend</b><span class="up">+119% هذا الشهر • فوز 79%</span><button class="btn" onclick="startCopy('Crypto Legend')">نسخ صفقاته</button></div>
 <button class="back" onclick="closePage()">رجوع</button></div>
 
+<div class="page" id="copyConfirm"><div class="crown">♛</div><h2>تأكيد النسخ</h2><div class="sub" id="copyName"></div>
+<div class="card"><b>اختر مبلغ النسخ</b>
+<select id="copyAmount"><option>$100</option><option>$500</option><option>$1,000</option><option>$5,000</option></select>
+<button class="btn" onclick="toast('✅ بدأ نسخ الصفقات بمبلغ '+document.getElementById('copyAmount').value);openPage('copy')">ابدأ النسخ الآن</button></div>
+<button class="back" onclick="openPage('copy')">رجوع</button></div>
+
 <div class="page" id="robot"><div class="crown">♛</div><h2>Trading Robot</h2><div class="sub">بوت التداول</div>
-<div class="card"><b>حالة البوت</b><span id="botState">متوقف الآن</span><button class="btn" onclick="document.getElementById('botState').textContent='يعمل الآن ✅ يبحث عن صفقات'">تشغيل البوت</button></div>
+<div class="card"><b>حالة البوت</b><span id="botState">متوقف الآن</span><span class="up" id="botProfit"></span>
+<button class="btn" id="botBtn" onclick="toggleBot()">تشغيل البوت</button></div>
 <div class="card"><b>BTC/USDT</b><span class="up">+2.84% ▲</span></div>
 <div class="card"><b>ETH/USDT</b><span class="up">+1.62% ▲</span></div>
 <div class="card"><b>XAU/USD</b><span class="up">+0.97% ▲</span></div>
 <button class="back" onclick="closePage()">رجوع</button></div>
 
 <div class="page" id="edu"><div class="crown">♛</div><h2>Education</h2><div class="sub">التعليم</div>
-<div class="card"><b>الدرس 1: أساسيات التداول</b><span>الشموع اليابانية والدعم والمقاومة</span><button class="btn">ابدأ الدرس</button></div>
-<div class="card"><b>الدرس 2: إدارة رأس المال</b><span>كيف تحمي حسابك من الخسارة</span><button class="btn">ابدأ الدرس</button></div>
-<div class="card"><b>الدرس 3: استراتيجية الذهب</b><span>تداول XAU/USD مثل المحترفين</span><button class="btn">ابدأ الدرس</button></div>
+<div class="card"><b>الدرس 1: أساسيات التداول</b><span>الشموع اليابانية والدعم والمقاومة</span><button class="btn" onclick="lesson(1)">ابدأ الدرس</button></div>
+<div class="card"><b>الدرس 2: إدارة رأس المال</b><span>كيف تحمي حسابك من الخسارة</span><button class="btn" onclick="lesson(2)">ابدأ الدرس</button></div>
+<div class="card"><b>الدرس 3: استراتيجية الذهب</b><span>تداول XAU/USD مثل المحترفين</span><button class="btn" onclick="lesson(3)">ابدأ الدرس</button></div>
 <button class="back" onclick="closePage()">رجوع</button></div>
 
+<div class="page" id="lessonPage"><div class="crown">♛</div><h2 id="lessonTitle"></h2><div class="sub">Trading Legend Academy</div>
+<div class="card"><span id="lessonBody"></span></div>
+<button class="btn" onclick="toast('✅ أحسنت، أكملت الدرس');openPage('edu')">أنهيت الدرس</button>
+<button class="back" onclick="openPage('edu')">رجوع للدروس</button></div>
+
 <div class="page" id="support"><div class="crown">♛</div><h2>Support</h2><div class="sub">الدعم 24/7</div>
-<div class="card"><b>أهلاً بك في Trading Legend 👑</b><span>كيف نقدر نساعدك اليوم؟</span></div>
-<input placeholder="اكتب رسالتك هنا..."><button class="btn">إرسال للدعم</button>
+<div id="supportMsgs"><div class="card"><b>أهلاً بك في Trading Legend 👑</b><span>كيف نقدر نساعدك اليوم؟</span></div></div>
+<input id="supportInput" placeholder="اكتب رسالتك هنا...">
+<button class="btn" onclick="sendMsg('supportInput','supportMsgs','وصلتنا رسالتك ✅ بيرد عليك الدعم خلال دقائق')">إرسال للدعم</button>
 <button class="back" onclick="closePage()">رجوع</button></div>
 
 <div class="page" id="signals"><div class="crown">♛</div><h2>Live Signals</h2><div class="sub">الإشارات المباشرة</div>
-<div class="card"><b>BTC/USDT شراء 🟢</b><span>الدخول 97,250 • الهدف 99,000 • الوقف 96,400</span></div>
-<div class="card"><b>XAU/USD شراء 🟢</b><span>الدخول 2,650 • الهدف 2,685 • الوقف 2,638</span></div>
-<div class="card"><b>ETH/USDT بيع 🔴</b><span>الدخول 3,420 • الهدف 3,300 • الوقف 3,480</span></div>
+<div class="card"><b>BTC/USDT شراء 🟢</b><span>الدخول 97,250 • الهدف 99,000 • الوقف 96,400</span><button class="btn" onclick="toast('✅ تم تنفيذ صفقة BTC/USDT شراء')">تنفيذ الصفقة</button></div>
+<div class="card"><b>XAU/USD شراء 🟢</b><span>الدخول 2,650 • الهدف 2,685 • الوقف 2,638</span><button class="btn" onclick="toast('✅ تم تنفيذ صفقة الذهب شراء')">تنفيذ الصفقة</button></div>
+<div class="card"><b>ETH/USDT بيع 🔴</b><span>الدخول 3,420 • الهدف 3,300 • الوقف 3,480</span><button class="btn" onclick="toast('✅ تم تنفيذ صفقة ETH/USDT بيع')">تنفيذ الصفقة</button></div>
 <button class="back" onclick="closePage()">رجوع</button></div>
 
 <div class="page" id="vip"><div class="crown">♛</div><h2>VIP Program</h2><div class="sub">انضم إلى برنامج VIP</div>
-<div class="card"><b>باقة شهر</b><span class="price">$49</span><span>إشارات + نسخ صفقات + بوت</span><button class="btn">اشترك الآن</button></div>
-<div class="card"><b>باقة 3 شهور 👑</b><span class="price">$119</span><span>كل المميزات + تعليم كامل + دعم خاص</span><button class="btn">اشترك الآن</button></div>
-<div class="card"><b>باقة سنة</b><span class="price">$349</span><span>كل المميزات مدى السنة</span><button class="btn">اشترك الآن</button></div>
+<div class="card"><b>باقة شهر</b><span class="price">$49</span><span>إشارات + نسخ صفقات + بوت</span><button class="btn" onclick="checkout('باقة شهر','$49')">اشترك الآن</button></div>
+<div class="card"><b>باقة 3 شهور 👑</b><span class="price">$119</span><span>كل المميزات + تعليم كامل + دعم خاص</span><button class="btn" onclick="checkout('باقة 3 شهور','$119')">اشترك الآن</button></div>
+<div class="card"><b>باقة سنة</b><span class="price">$349</span><span>كل المميزات مدى السنة</span><button class="btn" onclick="checkout('باقة سنة','$349')">اشترك الآن</button></div>
 <button class="back" onclick="closePage()">رجوع</button></div>
 
+<div class="page" id="pay"><div class="crown">♛</div><h2>الدفع</h2><div class="sub" id="payInfo"></div>
+<div class="card"><b>ادفع بـ USDT (TRC20)</b><span>انسخ العنوان وحول المبلغ، بعدين اضغط تأكيد</span>
+<input value="TXxxxxxxxxxxxxxxxxxxxxxxxxxxxx" readonly>
+<button class="btn" onclick="toast('✅ تم استلام طلبك، بيتم تفعيل VIP بعد تأكيد الدفع');closePage()">لقد دفعت، تأكيد</button></div>
+<button class="back" onclick="openPage('vip')">رجوع للباقات</button></div>
+
 <div class="page" id="chat"><div class="crown">♛</div><h2>VIP Chat</h2><div class="sub">محادثة الأعضاء</div>
+<div id="chatMsgs">
 <div class="card"><b>Ahmed 👑</b><span>صفقة الذهب ضربت الهدف 🔥</span></div>
 <div class="card"><b>Mohammed</b><span>البوت اليوم ربحه ممتاز</span></div>
 <div class="card"><b>Admin 👑</b><span>إشارة جديدة بعد 10 دقائق، استعدوا</span></div>
-<input placeholder="اكتب رسالة..."><button class="btn">إرسال</button>
+</div>
+<input id="chatInput" placeholder="اكتب رسالة...">
+<button class="btn" onclick="sendMsg('chatInput','chatMsgs','')">إرسال</button>
 <button class="back" onclick="closePage()">رجوع</button></div>
 
+<div id="toast"></div>
 <script>
-function openPage(id){document.getElementById(id).classList.add('open')}
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('open'));document.getElementById(id).classList.add('open');window.scrollTo(0,0)}
 function closePage(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('open'))}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
+function startCopy(n){document.getElementById('copyName').textContent='نسخ صفقات '+n;openPage('copyConfirm')}
+function checkout(n,p){document.getElementById('payInfo').textContent=n+' • '+p;openPage('pay')}
+let botOn=false,botTimer,profit=0;
+function toggleBot(){botOn=!botOn;let s=document.getElementById('botState'),b=document.getElementById('botBtn'),pr=document.getElementById('botProfit');
+if(botOn){s.textContent='يعمل الآن ✅ يبحث عن صفقات';b.textContent='إيقاف البوت';botTimer=setInterval(()=>{profit+=(Math.random()*4-1);pr.textContent='ربح البوت الآن: $'+profit.toFixed(2)},1200)}
+else{s.textContent='متوقف الآن';b.textContent='تشغيل البوت';clearInterval(botTimer);toast('تم إيقاف البوت، ربحك $'+profit.toFixed(2))}}
+const lessons={1:['أساسيات التداول','الشمعة الخضراء تعني صعود السعر، والحمراء تعني هبوطه.<br><br>الدعم: سعر يرتد منه السعر للأعلى.<br>المقاومة: سعر يرتد منه السعر للأسفل.<br><br>القاعدة الذهبية: اشتري عند الدعم وبع عند المقاومة.'],
+2:['إدارة رأس المال','لا تخاطر بأكثر من 2% من حسابك في الصفقة الواحدة.<br><br>مثال: حسابك $1,000، أقصى خسارة بالصفقة $20.<br><br>دائماً حط وقف خسارة قبل ما تدخل أي صفقة.'],
+3:['استراتيجية الذهب','الذهب XAU/USD يتحرك بقوة وقت الأخبار الأمريكية.<br><br>أفضل وقت للتداول: من 3 إلى 7 مساءً.<br><br>انتظر كسر المقاومة مع شمعة قوية، بعدين ادخل شراء بهدف ضعف وقف الخسارة.']};
+function lesson(n){document.getElementById('lessonTitle').textContent=lessons[n][0];document.getElementById('lessonBody').innerHTML=lessons[n][1];openPage('lessonPage')}
+function sendMsg(inputId,boxId,reply){let i=document.getElementById(inputId);if(!i.value.trim()){toast('اكتب رسالة أولاً');return}
+let d=document.createElement('div');d.className='card';d.innerHTML='<b>أنت 👑</b><span></span>';d.querySelector('span').textContent=i.value;document.getElementById(boxId).appendChild(d);i.value='';
+if(reply)setTimeout(()=>{let r=document.createElement('div');r.className='card';r.innerHTML='<b>الدعم 👑</b><span>'+reply+'</span>';document.getElementById(boxId).appendChild(r);r.scrollIntoView()},800)}
 </script>
 </body></html>
