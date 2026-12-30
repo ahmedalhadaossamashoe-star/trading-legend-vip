@@ -20,6 +20,12 @@ UPGRADE_LINK = "https://t.me/TradingLegendBot20"
 AFFILIATE_LINK = "https://pocket-friends.co/r/ltklvl5rgy"
 AFFILIATE_CODE = "FRIENDLTKLVL5RGY"
 BASE_URL = "https://api.telegram.org/bot" + TOKEN
+try:
+    me = requests.get(BASE_URL + "/getMe", timeout=10).json()
+    print("BOT USERNAME:", me.get("result", {}).get("username"), flush=True)
+    print("deleteWebhook:", requests.get(BASE_URL + "/deleteWebhook", params={"drop_pending_updates": "true"}, timeout=10).json(), flush=True)
+except Exception as e:
+    print("getMe error:", e, flush=True)
 IMAGE_PATH = "logo.jpg"
 IMAGE_BYTES = None
 UPGRADE_IMAGE_PATH = "vip.jpg"
