@@ -33,12 +33,26 @@ UPGRADE_IMAGE_BYTES = None
 PAYOUT = 0.85
 
 PAIRS = [
-    "EUR-CHF", "EUR-USD", "USD-JPY", "USD-CAD",
-    "AUD-CAD", "AUD-JPY", "AUD-CHF", "CAD-CHF",
-    "USD-CHF", "CHF-JPY", "EUR-JPY",
-    "GBP-USD", "GBP-JPY", "EUR-GBP", "AUD-USD",
-    "NZD-USD", "GBP-CHF", "EUR-AUD",
+    "EUR-USD", "GBP-USD", "USD-JPY", "AUD-USD",
+    "USD-CAD", "EUR-JPY", "GBP-JPY", "NZD-USD",
+    "Gold", "Silver", "Brent Oil", "Natural Gas",
+    "S&P 500", "Dow Jones", "DAX", "FTSE 100",
+    "BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD",
+    "EUR-USD OTC", "GBP-USD OTC", "Gold OTC",
+    "USD-JPY OTC", "AUD-CAD OTC",
 ]
+
+SYMBOLS = {
+    "Gold": "GC=F", "Silver": "SI=F",
+    "Brent Oil": "BZ=F", "Natural Gas": "NG=F",
+    "S&P 500": "^GSPC", "Dow Jones": "^DJI",
+    "DAX": "^GDAXI", "FTSE 100": "^FTSE",
+    "BTC-USD": "BTC-USD", "ETH-USD": "ETH-USD",
+    "SOL-USD": "SOL-USD", "XRP-USD": "XRP-USD",
+    "EUR-USD OTC": "EURUSD=X", "GBP-USD OTC": "GBPUSD=X",
+    "Gold OTC": "GC=F", "USD-JPY OTC": "USDJPY=X",
+    "AUD-CAD OTC": "AUDCAD=X",
+}
 
 http_tg = requests.Session()
 http_price = requests.Session()
@@ -72,7 +86,7 @@ CONFIG["awaiting_capital_for"] = ""
 prices = {}
 candles_15m = {}
 active_trades = 0
-MAX_CONCURRENT_TRADES = 3
+MAX_CONCURRENT_TRADES = 1
 consecutive_losses = 0
 pair_cooldown_until = {}
 
@@ -404,8 +418,8 @@ def is_forex_open():
 def fetch_one_forex_15m(sym):
     if not is_forex_open():
         return
-    ticker = sym.replace("-", "") + "=X"
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=15m&range=5d"
+    ticker = SYMBOLS.get(sym, sym.replace("-", "") + "=X")
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{requests.utils.quote(ticker, safe='')}?interval=15m&range=5d"
     try:
         res = http_price.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10).json()
         chart = res["chart"]["result"][0]
@@ -571,7 +585,7 @@ def main():
     threading.Thread(target=telegram_listener, daemon=True).start()
     threading.Thread(target=live_analysis_loop, daemon=True).start()
     time.sleep(5)
-    send_tg_thread(f"<b>{BRAND}</b>\n<b>{VERSION}</b>\n\n🎯 <b>الاستراتيجية:</b> بولينجر + RSI + شمعة قوية 60% / 70% (15m)\n🔎 <b>تحليل مباشر:</b> كل دقيقة\n🏁 <b>النتيجة:</b> عند انتهاء الشمعة مباشرة\n👥 <b>الحسابات المستقلة:</b> مفعّلة\n💼 <b>رأس مالك:</b> <code>${CONFIG['capital']}</code>\n\n<b>{BRAND}</b>", chat_id=ADMIN_ID, reply_markup=main_menu_keyboard())
+    send_tg_thread(f"<b>{BRAND}</b>\n<b>{VERSION}</b>\n\n🎯 <b>الاستراتيجية:</b> بولينجر + RSI + شمعة قوية 60% / 70% (15m)\n🔎 <b>تحليل مباشر:</b> كل دقيقة\n🏁 <b>النتيجة:</b> بعد كل إشارة مباشرة\n👥 <b>الحسابات المستقلة:</b> مفعّلة\n💼 <b>رأس مالك:</b> <code>${CONFIG['capital']}</code>\n\n<b>{BRAND}</b>", chat_id=ADMIN_ID, reply_markup=main_menu_keyboard())
     sniper_loop()
 
 if __name__ == "__main__":
